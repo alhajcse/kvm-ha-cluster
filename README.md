@@ -166,14 +166,20 @@ cp .env.example .env
 chmod 600 .env
 nano .env     # Edit with your host's real values
 
-# 3. Full setup
-sudo bash setup.sh full
+# 3. Install KVM stack only
+sudo bash setup.sh prep
 
-# 4. Create VMs
-sudo bash setup.sh all-vms
+# 4. Bridge network only
+sudo bash setup.sh bridge
 
-# 5. Verify
+# 5. Create one VM
+sudo bash setup.sh vm <name> <ip>
+
+# 6. Run connectivity tests
 bash setup.sh verify
+
+# 7. Restore original network
+sudo bash setup.sh rollback	
 ```
 
 **Total time:** ~15 minutes (including package install).
